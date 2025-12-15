@@ -1,0 +1,91 @@
+CREATE TABLE Users (
+    Id_User INT NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+    Name_User VARCHAR(50),
+    Last_Name_User VARCHAR(50),
+	Password VARCHAR(50),
+	Type_User INT,
+    Status INT,
+	Created_By INT,
+	Created_At DATETIME,
+	Updated_By INT,
+	Updated_At DATETIME
+);
+
+CREATE TABLE Suppliers (
+    Id_Supplier INT NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+	Code_Supplier VARCHAR(50),
+    Name_Supplier VARCHAR(50),
+    Description VARCHAR(100),
+	Price DECIMAL(10,2),
+	Quantity INT,
+	Image NVARCHAR,
+    Status INT,
+	Created_By INT,
+	Created_At DATETIME,
+	Updated_By INT,
+	Updated_At DATETIME
+);
+
+CREATE TABLE Sales (
+    -- Clave primaria auto-incremental
+    ID_Sale INT PRIMARY KEY IDENTITY(1,1),
+    
+    -- Fecha y hora de la venta (se recomienda datetime2 para precisión)
+    Date_Sale DATETIME2 NOT NULL,
+    
+    -- ID del usuario/vendedor que realizó la venta
+    ID_User INT NOT NULL, 
+   
+    -- Suma total de la venta (el 'totalNeto' que calculaste)
+    TotalGeneral DECIMAL(18, 2) NOT NULL,
+    
+    -- Opcional: Descuento total aplicado a toda la venta (si lo quieres registrar)
+    DescuentoTotal DECIMAL(18, 2) DEFAULT 0.00
+    
+    -- Opcional: Clave Foránea a una tabla de Usuarios/Vendedores
+    FOREIGN KEY (ID_User) REFERENCES Users(ID_User),
+	Status INT,
+	Created_By INT,
+	Created_At DATETIME,
+	Updated_By INT,
+	Updated_At DATETIME
+);
+
+
+CREATE TABLE DetalleVenta (
+    -- Clave primaria auto-incremental
+    ID_Sale_Detail INT PRIMARY KEY IDENTITY(1,1),
+    
+    -- Clave foránea que enlaza al encabezado de la venta
+    ID_Sale INT NOT NULL, 
+    FOREIGN KEY (ID_Sale) REFERENCES Sales(ID_Sale),
+    
+    -- Clave del producto vendido
+    Code_Supplier NVARCHAR(50) NOT NULL,
+    Id_Supplier	INT NOT NULL,
+    -- Cantidad de unidades vendidas
+    Sale_Quantity INT NOT NULL,
+    
+    -- Precio al que se vendió el producto (para registro histórico)
+    Sold_Unit_Price DECIMAL(18, 2) NOT NULL,
+    
+    -- El porcentaje de descuento aplicado a este ítem
+    Discount_Percentage DECIMAL(5, 2) NOT NULL,
+    
+    -- El subtotal de la línea (Cantidad * PrecioUnitario * (1 - Descuento/100))
+    SubTotal DECIMAL(18, 2) NOT NULL,
+	Status INT,
+	Created_By INT,
+	Created_At DATETIME,
+	Updated_By INT,
+	Updated_At DATETIME
+    
+    -- Opcional: Clave Foránea a la tabla de Productos (Suppliers)
+    FOREIGN KEY (Id_Supplier) REFERENCES Suppliers(Id_Supplier)
+);
+
+
+
+
+ALTER TABLE Suppliers
+ADD Image NVARCHAR(255);
